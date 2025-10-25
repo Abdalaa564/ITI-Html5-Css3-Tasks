@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    min-height: 100vh;
+}
+
+p {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 18px;
+    color: darkolivegreen;
+    margin: 30px;
+    column-count: 3;
+    column-gap: 30px;
+}
+
+#CurvedBorders{
+    border: 2px solid green;
+    border-radius: 5px;
+    text-align: center;
+    color: olive;
+    margin-top: 100px;
+    padding: 20px;
+    width: 200px;
+    height: auto;
+
+}
+
+#vertical {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 200px;
+    height: 100vh;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(180deg);
+}
+.transition-image {    
+margin-left: 150px;
+    /* margin: 40px; */
+    display: block;
+    transition: all 0.9s ease-in;
+}
+
+.transition-image:hover {
+    transform: rotate(360deg) scale(1.5);
+    width: 200px;
+    height: 400px;
+}
+
+.another-image {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    animation-name: example;
+    animation-duration: 3s;  
+    animation-delay: 1s;
+    animation-fill-mode: both;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-duration: alternate;
+}
+
+@keyframes example {
+    0% {
+        left: 0;
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        left: 200px;
+        transform: rotate(180deg) scale(1.6);
+    }
+    100% {
+        left: 400px;
+        transform: rotate(360deg) scale(1.9);
+    }
+}
+
+.tiger-image {
+    position: relative;
+    left: 0;
+    margin: 50px;
+    width: 100px;
+    height: auto;
+    transform: scaleX(1);
+    transition: 0.5s ease-in,
+    left 0.5s ease-in 0.4s,
+    width 0.5s ease-in 0.4s,
+    height 0.5s ease-in 0.4s;
+
+}
+
+.tiger-image:hover {    
+    transform: rotateY(180deg) scale(1.5);
+    left: 600px;
+    width: 150px;
+    height: 70px;
+}
+
+.tiger-imagetwo{
+    transform: scaleX(1);
+    position: relative;
+    width: 120px;
+    height: auto;
+    animation: tiger-move 9s ease-in-out infinite;
+}
+
+@keyframes tiger-move {
+    0% {
+        left: 0;
+        transform: scaleX(-1); 
+    }
+    25%{
+        transform: scaleX(-1); 
+        left: 500px;
+    }
+    50% {
+        left: 1000px;
+        transform: scaleX(-1);
+    }
+    55% {
+        left: 1000px;
+        transform: scaleX(1);
+    }
+    75% {
+        left: 500px;
+        transform: scaleX(1);
+    }
+
+    100% {
+        left: 0px;
+        transform: scaleX(1);
+    }
+}
+
+.bar {
+    width: 100%;
+    background-color: rgb(188, 241, 224);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    padding: 10px 0;
+    box-sizing: border-box;
+    animation: aa 30s  linear infinite;
+
+}
+
+.text {
+    display: inline-block;
+}
+@keyframes aa {
+    0% {
+        transform: translateX(0) 
+    }
+
+    100% {
+        transform: translateX(100%) 
+    }
+}
+
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 9%;
+    background: #dce1e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.header.sticky { border-bottom: .1rem solid rgba(0, 0, 0, .2); }
+
+.logo {
+    font-size: 2rem;
+    color: #000000;
+    font-weight: 600;
+    cursor: default;
+    text-decoration: none;
+    opacity: 0;
+    animation: slideRight 1s ease forwards;
+}
+@keyframes slideRight {
+    0% {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+.navbar {
+    font-size: 1.6rem;
+    color: #2b2b2b;
+    margin-left: 4rem;
+    transition: 0.3s;
+}
+.navbar a{
+    display: inline-block;
+    text-decoration: none;
+    margin-left: 4rem;
+    color: #363636;
+    opacity: 0;
+    animation: slideTop .5s ease forwards;
+    animation-delay: calc(.2s * var(--i));
+}
+@keyframes slideTop {
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #0ef;
+}

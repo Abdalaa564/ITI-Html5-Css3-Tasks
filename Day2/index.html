@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div><h1>Abdalaa Khaleel</h1></div>
+    <div style="margin: 30px; background-color: darkmagenta;">
+    <svg width="200px" height="200px">
+        <circle cx="50" cy="50" r="40" fill="yellow" stroke="black" stroke-width="2"
+            id="circle" class="default"/>
+    </svg>
+    <canvas id="myCanvaas" width="400" height="300"></canvas>
+
+    </div>
+    <div style="margin: 10px;">
+        <canvas
+			width="250"
+			height="250"
+			id="canvas"
+		>
+		</canvas>
+
+    </div>
+    <div style="margin: 10px;">
+		<canvas
+			width="500"
+			height="600"
+			id="myCanvas"
+		>
+		</canvas>
+    </div>
+    <div style="margin: 10px;">
+		<canvas
+			width="500"
+			height="600"
+			id="myCanvasss"
+            style=" border: 2px solid black; display: block; "
+		>
+		</canvas>
+    </div>
+        <h1>HTML Geolocation</h1>
+        <p>Click the button to get your coordinates.</p>
+        <button onclick="getLocation()">Get My Location</button>
+        <p id="demo"></p>
+
+    <script src="script.js"></script>
+</body>
+</html>

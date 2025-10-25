@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact us</title>
+    <style>
+        body {margin: 0; padding: 0;}
+        img:hover { background-image: url('star-filled.png');}
+            .star { width: 25px; height: 25px; background-image: url('empty_star.png'); }
+            .star:hover {background-image: url('star-filled.png'); }
+
+            .rating_5{
+                direction: rtl;
+                display: inline-flex;
+            }
+
+            .rating_5 input {
+                display: none;
+            }
+
+            .rating_5 label {
+                width: 25px;
+                height: 25px;
+                background-image: url('empty_star.png');
+                background-size: cover;
+                cursor: pointer;
+                transition: background-image 0.3s;
+            }
+
+
+            .rating_5 label:hover,
+            .rating_5 label:hover ~ label {
+                background-image: url('Filled_star.png');
+            }
+
+            .rating_5 input:checked ~ label {
+                background-image: url('Filled_star.png');
+            }
+    </style>
+</head>
+<body>
+    <header style="background-color: brown; padding: 15px; text-align: center;">
+        <h1>Abdalaa khaleel</h1>
+    </header>
+
+    <nav style="background-color: chartreuse; padding: 15px; text-align: center;">
+        <strong>Navigation Menu</strong>
+    </nav>
+
+    <main style="display: flex; ">
+    <aside style="background-color: aqua; flex: 1; padding: 15px;" >
+        <p>Sidebar content</p>
+    </aside>
+    <section style="flex: 3; margin-right: 20px;">
+        <article style="background-color: chocolate; margin-bottom: 20px; padding: 15px;" >
+            <p>I have a date on <time datetime="2008-02-14 20:00">Valentines day</time>.</p>
+            <label for="disk_c">Disk usage C:</label>
+            <meter id="disk_c" value="2" min="0" max="10">2 out of 10</meter><br>
+        </article>
+        <article style="background-color: rgb(226, 198, 178); margin-bottom: 20px; padding: 15px;">
+            <p>Do not forget to buy <mark>milk</mark> today.</p>
+            <h1>The progress element</h1>
+
+            <label for="file">Downloading progress:</label>
+            <progress id="file" value="32" max="100"> 32% </progress><br><br>
+
+            <video width="400" controls>
+                <source src="1.MP4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video><br><br>
+            <audio controls>
+                <source src="audio.mp3" type="audio/mpeg">
+            </audio>
+        </article>
+        <article style="background-color: rgb(255, 107, 2); margin-bottom: 20px; padding: 15px;">
+            <img src="empty_star.png" alt="star"data-fixed="false" class="star" style="cursor: pointer; ">
+            <img src="empty_star.png" alt="star"data-fixed="false" class="star" style="cursor: pointer; ">
+            <img src="empty_star.png" alt="star"data-fixed="false" class="star" style="cursor: pointer; ">
+            <img src="empty_star.png" alt="star"data-fixed="false" class="star" style="cursor: pointer; ">
+            <img src="empty_star.png" alt="star"data-fixed="false" class="star" style="cursor: pointer; ">
+            <div class="star"></div>
+        </article>
+
+        <div>
+            <div style="text-align: center;">
+                <h2>image</h2>
+                <div class="rating_5">
+                <input type="radio" id="star5" name="rating" value="5" />
+                <label for="star5"></label>
+
+                <input type="radio" id="star4" name="rating" value="4" />
+                <label for="star4"></label>
+
+                <input type="radio" id="star3" name="rating" value="3" />
+                <label for="star3"></label>
+
+                <input type="radio" id="star2" name="rating" value="2" />
+                <label for="star2"></label>
+
+                <input type="radio" id="star1" name="rating" value="1" />
+                <label for="star1"></label>
+                <h2>Drag and Drop Example</h2>
+                <img src="11.jpg" id="dragImg" draggable="true" alt=""
+                    style="width: 150px; height: 150px;">
+                <div id="box" style="width: 200px; height: 200px; 
+                    border: 2px solid black; background-color: lightgray; margin-top: 20px;"></div>
+                </div>
+            </div>
+        </div>
+        <article style="background-color: rgb(255, 107, 2); margin-bottom: 20px; padding: 15px;">
+            <div itemscope itemtype="https://schema.org/CollegeOrUniversity">
+                <h2 itemprop="name">October High Institute For Engineering and Technology, OHI</h2>
+                <p itemprop="address">October, Egypt</p>
+                <p itemprop="url" href="https://ohi.edu.eg/" target="_blank">Official Website</p>
+
+                <div itemprop="alumni" itemscope itemtype="https://schema.org/Person">
+                    <h3 itemprop="name">Abdalaa Khaleel</h3>
+                    <p>Email: <span itemprop="email">abdalaa@xxx.com</span></p>
+                </div>
+            </div>
+        </article>
+    </section>
+    </main>
+
+    <footer style="background-color: darkgray; padding: 15px; margin-top: 20px;">    
+        <p>&copy; 2025 - All rights reserved</p>
+    </footer>
+    <script>
+    const stars = document.querySelectorAll('.star');
+
+    stars.forEach((star, index) => {
+        star.onmouseover = function () {
+            for (let i = 0; i <= index; i++) {
+                stars[i].src = "Filled_star.png";
+            }
+        };
+
+        star.onmouseout = function () {
+            for (let i = 0; i < stars.length; i++) {
+                stars[i].src = "empty_star.png";
+            }
+        };
+    });
+
+    const img = document.getElementById("dragImg");
+    const box = document.getElementById("box");
+    img.ondragstart = function (e) {
+        e.dataTransfer.setData("id", e.target.id);
+    };
+    box.ondragover = function (e) {
+        e.preventDefault();
+    };
+    box.ondrop = function (e) {
+        e.preventDefault();
+        const id = e.dataTransfer.getData("id");
+        const draggedImg = document.getElementById(id);
+        box.innerHTML = "";
+        box.appendChild(draggedImg);
+    };
+    </script>
+</body>
+</html>
